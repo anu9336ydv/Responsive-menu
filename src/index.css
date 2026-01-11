@@ -1,0 +1,70 @@
+/* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* The Hamburger / Cross Button */
+.micon {
+  /* Position it on the top right of the viewport */
+  position: fixed;
+  top: 15px;
+  right: 20px; /* This is the only change needed */
+  
+  /* Styling */
+  font-size: 32px;
+  background: none;
+  border: none;
+  color: #333;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+/* The Sidebar Menu Container (opens from the left) */
+.menu {
+  /* Position and size */
+  position: fixed;
+  top: 0;
+  left: 0; /* Positioned on the left edge */
+  height: 100vh;
+  width: 280px;
+  background-color: yellow;
+  z-index: 1000;
+
+  /* Hide it by default by pushing it off the screen to the left */
+  transform: translateX(-100%);
+
+  /* Add a smooth transition for the slide effect */
+  transition: transform 0.3s ease-in-out;
+}
+
+/* This class is added by React when the menu should be visible */
+.menu.active {
+  /* Bring the menu back on-screen */
+  transform: translateX(0);
+}
+
+/* Styling for the list of links inside the menu */
+.menu ul {
+  list-style: none;
+  padding: 80px 40px;
+}
+
+.menu ul li {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 25px;
+  cursor: pointer;
+  transition: font-weight 0.2s ease;
+}
+
+.menu ul li:hover {
+  font-weight: bold;
+}
